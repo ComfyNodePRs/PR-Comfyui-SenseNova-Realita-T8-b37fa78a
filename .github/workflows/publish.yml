@@ -1,23 +1,28 @@
-name: Publish to Comfy Registry
+name: Publish to Comfy registry
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: [pyproject.toml]
+    branches:
+      - main
+      - master
+    paths:
+      - "pyproject.toml"
 
 permissions:
-  contents: read
-
-concurrency:
-  group: realita-registry
-  cancel-in-progress: false
+  issues: write
 
 jobs:
   publish-node:
-    if: github.repository == 'T8mars/Comfyui-SenseNova-Realita-T8' && github.ref == 'refs/heads/main'
+    name: Publish Custom Node to registry
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'T8mars' }}
     steps:
-      - name: Publish with Comfy CLI
-        uses: Comfy-Org/publish-node-action@d2366e7abb6ab16f3bb03e3520ae25c8cf749bc9
+      - name: Check out code
+        uses: actions/checkout@v4
         with:
+          submodules: true
+      - name: Publish Custom Node
+        uses: Comfy-Org/publish-node-action@v1
+        with:
+          ## Add your own personal access token to your Github Repository secrets and reference it here.
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
