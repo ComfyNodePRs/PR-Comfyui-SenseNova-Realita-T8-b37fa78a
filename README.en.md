@@ -40,7 +40,9 @@ The installer writes to `ComfyUI/models/sensenova_realita/`. For existing weight
 
 ## Standalone Studio
 
-Download `Realita-Studio-Windows.zip` from [Releases](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/latest), extract it and run `启动工作台.cmd`. Select a model or download weights in **模型与设置** (Models & settings), then click **快速试片** (Quick preview). Manage automatic updates in the same settings tab. Updates keep models, drafts and outputs.
+For a first installation, obtain the **full Windows bundle distributed separately by T8star**. Extract it and run `启动工作台.cmd`. Select or download weights in **模型与设置** (Models & settings), then click **快速试片** (Quick preview).
+
+[GitHub Releases](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/latest) contains the nodes and application updates only. Python runtime and weights are excluded. Click **By T8star** in Studio to check for an update. Automatic updates take effect on the next launch and keep models, drafts and outputs. To upgrade an older installation, close Studio, extract the contents of `Realita-Studio-Windows-App.zip` into its root and keep `runtime`, `models` and `data`.
 
 Q4_0 with Triton was tested on an RTX 5090 Laptop GPU with 24 GiB of VRAM. Set `resident_gib` to 0 to load weights block by block when VRAM is tight.
 

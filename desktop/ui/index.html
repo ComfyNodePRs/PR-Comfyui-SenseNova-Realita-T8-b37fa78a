@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Realita Studio · 音视频工作台</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><strong>Realita <b>Studio</b></strong><button id="byT8star" aria-label="By T8star，查看社媒链接与工作台更新" title="社媒链接与工作台更新">By T8star</button></div></div>
+    <nav aria-label="主导航"><button data-tab="create" aria-current="page">生成工作台</button><button data-tab="jobs">队列与历史<span id="jobCount" aria-hidden="true" hidden></span></button><button data-tab="settings">模型与设置</button></nav>
+    <span id="device" class="device">检测显卡中</span></header>
+  <div id="connection" role="status" hidden>工作台连接中断，正在自动重试…</div>
+  <main>
+    <section id="create" class="page">
+      <div class="page-title"><div><h1>生成工作台</h1><p>用一张角色照片、动作描述和声音，生成连续的有声视频。</p></div>
+        <div class="button-row"><button id="undo" class="quiet" hidden>撤销载入</button><button id="example" class="text">载入官方示例</button><button id="manifest" class="quiet">导入任务清单</button></div></div>
+      <div class="draft-strip"><span id="draftState" role="status">编辑内容自动保存在本机</span><button id="recoverDraft" class="text" hidden>重试保存</button><button id="newDraft" class="text">新建草稿</button></div>
+      <div id="modelWarning" hidden role="status"><span>未找到基础模型配置。选择已有模型目录，或下载权重后再生成。</span><button id="setupModel" class="quiet">去设置模型</button></div>
+      <div class="workspace">
+        <div class="editor">
+          <section class="card"><h2>生成方式</h2>
+            <div class="modes" role="group" aria-label="生成方式">
+              <button data-mode="Ref2VA" aria-pressed="true">文字生音视频</button>
+              <button data-mode="RefA2V">录音驱动视频</button>
+              <button data-mode="RefA2VA">参考音色说话</button>
+            </div>
+            <p id="modeHint" class="hint"></p>
+            <div class="sources"><div><div class="source-title"><label for="image">角色参考图</label><button class="text" id="clearImage" hidden>移除图片</button></div>
+              <label class="drop" id="imageDrop" for="image"><span class="upload-mark" aria-hidden="true">＋</span><strong id="imageName">选择或拖入图片</strong><small>PNG、JPG 或 WebP</small><img id="refThumb" hidden alt="角色参考图"></label>
+              <input id="image" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.webp"></div>
+              <div id="audioBox" hidden><div class="source-title"><label id="audioLabel" for="audio"></label><button class="text" id="clearAudio" hidden>移除录音</button></div>
+                <label class="drop" id="audioDrop" for="audio"><span class="upload-mark" aria-hidden="true">♫</span><strong id="audioName">选择或拖入声音</strong><small>WAV、MP3、FLAC 等</small></label>
+                <input id="audio" class="visually-hidden" type="file" accept=".mp3,.wav,.flac,.ogg,.opus,.aac,.m4a,.mp4"><audio id="listen" hidden controls></audio></div></div>
+            <label for="prompt">角色与场景</label><textarea id="prompt" rows="3" placeholder="描述始终不变的人物、镜头、光线和背景。"></textarea>
+          </section>
+          <section class="card"><div class="card-heading"><h2>动作时间线</h2><div class="timeline-actions"><button id="undoRows" class="text" hidden>撤销操作</button><button id="seconds" class="quiet" aria-pressed="false">按秒编辑</button><button id="add" class="text">＋ 添加片段</button></div></div>
+            <p class="hint" id="durationHint">末帧从 0 开始计数。每段按 17 帧对齐，最后一段另加 5 帧。</p><div id="segments"></div><p id="timing" class="hint" aria-live="polite"></p>
+            <div id="timelineEnd" hidden><button class="text" id="toFirst">回到首段</button><button class="quiet" id="addEnd">＋ 继续添加片段</button></div>
+          </section>
+          <details class="card"><summary>画幅与生成参数</summary><div class="fields">
+            <label>画幅<select id="canvas"><option value="960x544">横屏 · 960 × 544</option><option value="544x960">竖屏 · 544 × 960</option><option value="1344x768">横屏 · 1344 × 768</option><option value="768x1344">竖屏 · 768 × 1344</option><option value="320x192">横屏 · 320 × 192</option><option value="192x320">竖屏 · 192 × 320</option><option value="custom">自定义</option></select></label>
+            <label>宽度<input id="width" type="number" min="32" step="32" value="960"></label><label>高度<input id="height" type="number" min="32" step="32" value="544"></label>
+            <label>随机种子<input id="seed" type="number" min="0" value="42"></label><label>源帧率<input id="fps" type="number" min="0.01" step="any" max="1000" value="24"></label>
+            <label>导出帧数<input id="trim" type="number" min="0" value="0"></label></div>
+            <p class="hint">输出为 24 fps。填 0 导出全片，填正整数只导出开头指定帧数。单卡生成会在音视频足够后提前结束。</p>
+            <label class="check"><input id="preview" type="checkbox" checked>生成时播放有声片段</label>
+            <button id="export" class="quiet">导出当前清单</button>
+          </details>
+        </div>
+        <aside class="monitor card"><div class="card-heading"><h2>视频预览</h2><span id="playState">等待生成</span></div>
+          <div class="screen"><div id="emptyScreen"><span class="play-icon" aria-hidden="true">▷</span><span id="placeholder">首个有声片段将在这里播放</span><button id="retryVideo" class="quiet" hidden>重新加载预览</button></div><video controls playsinline id="video" hidden></video></div>
+          <div class="preview-meta" id="watchInfo" hidden></div>
+          <button class="text running-jump" id="followRunning" hidden></button><div class="progress-info"><strong id="stage">尚未加入任务</strong><span id="percent"></span></div><progress aria-label="生成进度" id="progress" value="0" max="1"></progress>
+          <div id="progressHint" class="hint" hidden></div>
+          <div id="live" hidden><label for="liveText">下一块动作</label><div class="inline"><input id="liveText" placeholder="例如，抬起左手并挥手"><button id="cue" class="quiet">应用</button></div></div>
+          <div class="preview-actions"><button id="openOutput" class="text">打开输出目录</button><a id="downloadVideo" hidden download>保存视频</a></div>
+        </aside>
+      </div>
+      <footer><div><strong id="summary">文字生音视频</strong><small id="summarySmall"></small></div><span id="notice" role="status"></span><button id="stop" class="quiet" title="停止预览区对应的任务" disabled>停止</button><button id="quick" class="quiet" title="使用首段动作，生成 22 帧的小画幅有声样片">快速试片</button><button id="generate" class="primary">生成视频</button></footer>
+    </section>
+    <section id="jobs" class="page" hidden><div class="page-title"><div><h1>队列与历史</h1><p>查看生成进度，播放结果或复用任务设置。</p></div><div class="button-row"><span id="queueStat" class="hint"></span><button id="activeJobs" hidden class="quiet">仅看进行中</button><button id="refresh" class="quiet">刷新</button></div></div><div class="card"><div class="filters"><input id="search" placeholder="搜索素材、编号、种子或状态" aria-label="搜索任务"><select id="filter" aria-label="任务状态"><option value="">全部状态</option><option value="active">生成与排队</option><option value="running">生成中</option><option value="queued">排队中</option><option value="done">已完成</option><option value="failed">失败</option><option value="cancelled">已取消</option><option value="interrupted">中断</option></select></div><p id="queueNotice" role="status"></p><div id="jobRows"></div><button id="moreJobs" class="quiet" hidden>显示更多</button></div></section>
+    <section id="settings" class="page" hidden><div class="page-title"><div><h1>模型与设置</h1><p>复用已有权重，或把模型下载到容量充足的磁盘。</p></div></div>
+      <div id="settingsLoading" class="hint" role="status"><span id="loadLabel">正在读取设置…</span><button id="retrySettings" class="text" hidden>重新读取</button></div><div class="settings-grid" inert><section class="card"><h2>本机目录</h2><label for="modelDir">基础模型目录</label><div class="inline"><input id="modelDir"><button data-browse="modelDir" class="quiet">浏览</button></div><p class="hint">选择含 transformer_realita 的文件夹。量化权重按官方仓库名放在其同级目录。</p>
+        <label for="outputDir">视频输出目录</label><div class="inline"><input id="outputDir"><button data-browse="outputDir" class="quiet">浏览</button></div>
+        <label for="precision">权重精度</label><select id="precision"><option>Auto</option><option>Q4_0</option><option>FP8</option><option>BF16</option><option>Q6_K</option><option>Q8_0</option></select>
+        <label for="resident">DiT 常驻显存预算（GiB）</label><input id="resident" type="number" min="-1" max="256" step="0.5" value="-1"><p class="hint">-1 按当前空闲显存自动分配，0 逐块加载。也可填写具体 GiB 数。</p>
+          <label><input id="fastWeights" type="checkbox" checked> GGUF 融合解码与权重预取</label><p class="hint">按块加载时提前传输下一块权重。融合内核首次使用可能需要编译。</p>
+          <label><input id="fp8Gemm" type="checkbox"> FP8 张量核矩阵乘（实验）</label><p class="hint">使用 FP8 权重时生效。激活也会量化，可能改变生成结果。</p>
+          <div class="button-row"><button id="save" class="primary">保存设置</button><button id="reloadSettings" class="quiet" hidden>载入最新设置</button><button id="unload" class="quiet">释放模型</button><button id="quit" class="text">退出工作台</button></div></section>
+        <section class="card"><h2>模型下载</h2><label for="downloadDir">权重存放目录</label><div class="inline"><input id="downloadDir"><button data-browse="downloadDir" class="quiet">浏览</button></div>
+          <label for="downloadMode">下载方案</label><select id="downloadMode"><option>Q4_0</option><option>FP8</option><option>BF16</option><option>Q6_K</option><option>Q8_0</option></select>
+          <p id="downloadSize" class="hint">先核对本机文件，查看实际缺少的体积。</p><progress aria-label="模型下载进度" id="downloadProgress" value="0" max="1"></progress><p id="downloadStatus" class="hint" role="status"></p>
+          <div class="button-row"><button id="check" class="quiet">检查文件</button><button id="fetch" class="primary">下载缺少文件</button><button id="repair" class="text">校验并修复</button><button id="pause" class="text" disabled>暂停下载</button><button id="applyDownload" class="quiet" hidden>使用此模型</button></div>
+          <p class="hint">下载完成后点击「使用此模型」即可切换。检查文件不会保存其他设置。</p><p class="hint">权重来自 SenseNova 与 LightX2V，适用模型卡列明的 MiniMax H3 社区许可条件。</p></section></div><p id="settingsNotice" role="status"></p>
+      <section class="card studio-info" id="studioInfo" aria-labelledby="infoTitle">
+        <div class="release-row"><div><h2 id="infoTitle">Realita Studio <span id="currentVersion"></span></h2>
+          <p class="hint" id="updateStatus" role="status">正在读取版本信息…</p></div>
+          <div class="button-row"><label><input id="autoUpdate" type="checkbox" disabled>自动更新</label>
+          <button id="checkUpdate" class="quiet" disabled>检查更新</button>
+          <a href="https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/latest" target="_blank" rel="noopener noreferrer">发布页 ↗</a></div></div>
+        <p class="hint">自动更新会在启动时检查 GitHub 稳定版，下载并校验程序文件，下次启动生效。模型、草稿和成片仍保留在本机。</p>
+        <div class="social-links" aria-label="T8star 主页与资源">
+          <strong>By T8star</strong>
+          <a href="https://github.com/T8mars/Comfyui-SenseNova-Realita-T8" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://space.bilibili.com/385085361" target="_blank" rel="noopener noreferrer">B站</a>
+          <a href="https://www.youtube.com/@T8star-Aix/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://api.seedance.nz/sign-up?aff=5f4w" target="_blank" rel="noopener noreferrer">API</a>
+          <a href="https://www.openzhenzhen.com" target="_blank" rel="noopener noreferrer">免费画廊</a>
+          <a href="https://www.runninghub.ai/zh-cn/user-center/1907375370302308353/userPost?inviteCode=rh-v1121" target="_blank" rel="noopener noreferrer">在线AI应用</a>
+          <a href="https://pan.quark.cn/s/264edb7e36bd" target="_blank" rel="noopener noreferrer">ComfyUI整合包</a>
+          <a href="https://huggingface.co/t8star" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        </div>
+        <small class="hint">Powered by MiniMax H3 · 仅使用获授权的肖像和声音，公开发布时请标注 AI 生成。API 和在线应用链接含推广参数。</small>
+      </section>
+    </section>
+  </main>
+</body></html>

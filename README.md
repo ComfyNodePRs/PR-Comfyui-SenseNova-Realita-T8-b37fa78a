@@ -40,7 +40,9 @@ python -m pip install -r requirements.txt
 
 ## 独立工作台
 
-从 [Releases](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/latest) 下载 `Realita-Studio-Windows.zip`，完整解压后双击「启动工作台.cmd」。在「模型与设置」选择已有模型或下载权重，再点「快速试片」。可在这里管理自动更新。程序更新保留模型、草稿和输出。
+首次使用请获取 **T8star 单独分发的完整 Windows 整合包**，完整解压后双击「启动工作台.cmd」。在「模型与设置」选择已有模型或下载权重，再点「快速试片」。
+
+[GitHub Releases](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/latest) 仅提供节点和工作台程序更新，不含 Python 运行环境或模型。点击工作台左上角「By T8star」即可检查更新。自动更新会在下次启动时生效，保留模型、草稿和输出。旧版工作台可在退出后将 `Realita-Studio-Windows-App.zip` 内的文件覆盖到已有整合包根目录，保留 `runtime`、`models` 和 `data`。
 
 在 RTX 5090 Laptop 24 GiB 上实测 Q4_0 与 Triton。显存紧张时可将 `resident_gib` 设为 0，改用逐块加载。
 
