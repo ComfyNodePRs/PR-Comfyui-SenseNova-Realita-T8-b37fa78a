@@ -1,0 +1,45 @@
+SenseNova-Realita native integration
+
+ComfyUI nodes and Realita Studio by T8star.
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+See MiniMax-H3-LICENSE.txt for the model license, territorial restrictions and use policy.
+
+The inference, scheduling, packing and model files under realita_native are
+adapted from OpenSenseNova/SenseNova-Realita revision
+a1441c2c15a4f2fae312bacb2f58ed23d1605ebc under the Apache License 2.0.
+This distribution modifies the runtime, checkpoint loading, attention,
+streaming and input/output paths for independent single-device inference.
+The upstream license is included in LICENSE.
+
+Model weights are distributed separately by their publishers. The Realita
+model card identifies MiniMax H3 Community License terms for the MiniMax H3
+components and model derivatives. See:
+https://huggingface.co/sensenova/SenseNova-Realita-V1.0
+https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+
+The fallback Hann-windowed sinc resampler follows torchaudio's resampling
+algorithm. The applicable torchaudio notice is reproduced here.
+
+BSD 2-Clause License
+Copyright (c) 2017 Facebook Inc. (Soumith Chintala), All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

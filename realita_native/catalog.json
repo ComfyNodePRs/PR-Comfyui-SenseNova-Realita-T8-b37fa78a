@@ -1,0 +1,452 @@
+{
+  "base": {
+    "repo": "sensenova/SenseNova-Realita-V1.0",
+    "revision": "bcd3418e7860bdda3f9b3acd991bb516732bdf19",
+    "files": [
+      {
+        "path": "audio_scheduler/scheduler_config.json",
+        "bytes": 96,
+        "hash": "28a3d4ed602d925031c7e5d6eeb07df8958ff0f1",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "audio_vae/config.json",
+        "bytes": 2271,
+        "hash": "15df6fe0b288b260dca0f2aebf1cd81334d77e96",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "audio_vae/diffusion_pytorch_model.safetensors",
+        "bytes": 605429340,
+        "hash": "52c59e67ba8de5477c81bfbced0327aabf500f1bfdeefd5ee754529241cb26cb",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "modular_model_index.json",
+        "bytes": 2769,
+        "hash": "92b7a2f136c05eff467e8dafc15bdafe93b3427a",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/chat_template.json",
+        "bytes": 5499,
+        "hash": "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/merges.txt",
+        "bytes": 1671839,
+        "hash": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/preprocessor_config.json",
+        "bytes": 390,
+        "hash": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/tokenizer.json",
+        "bytes": 7032403,
+        "hash": "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/tokenizer_config.json",
+        "bytes": 11003,
+        "hash": "204d76f78dac6dedc820418c30bf01145de78a21",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/video_preprocessor_config.json",
+        "bytes": 385,
+        "hash": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "processor/vocab.json",
+        "bytes": 2776833,
+        "hash": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "bytes": 97,
+        "hash": "1d44f95b955a648ad4fab455e4fe11053888c30b",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/chat_template.json",
+        "bytes": 5499,
+        "hash": "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/config.json",
+        "bytes": 1474,
+        "hash": "29e925092dee9f14278c53e7e7d876cea8a997bc",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/merges.txt",
+        "bytes": 1671839,
+        "hash": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/model-00001-of-00014.safetensors",
+        "bytes": 4932328944,
+        "hash": "6b9dfbc930e505402ae9d7e5091a9d7d656cda5f34614f01cfe70bfb0cca27cb",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00002-of-00014.safetensors",
+        "bytes": 4875990528,
+        "hash": "d8bb44b4ff303fe76fe9e894022fb3dc71b15a2e716592790fe0e3c3e60478fa",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00003-of-00014.safetensors",
+        "bytes": 4875990552,
+        "hash": "54f22e8b3168f8dc962fac0d313607ebf52a12b433d4cf3098a0d82d9f042940",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00004-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "ad09c74d3c13ee29b5d0d84548fd8a3424a651564eaccd519946c296e59c557f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00005-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "fc993c8a0e2a5b0570f383e1a95dc3a1281d1b224b6f3ee908f4827941e1dfc2",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00006-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "82f05620d1f718a90c362b221d6a184ff1a0f53301d706882d3df49695fa1974",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00007-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "fb91da8cb01ff4de3eef0eab1c3e769a734b3a1aafc61734068638a0d6c86934",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00008-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "431ca56535c8781944ce3801f5eb61c45531e853ecc5846d936ebaf4761b764f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00009-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "3825e3f4302f4d2f7d76aa7430d2ce0864fde6b9e540a5806bf0d8e38e4d9f47",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00010-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "aded5a4d1d5e22dbd8b6f79266b6eb88c840411b09527c53917a1419ace22e2f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00011-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "3820ffe8d8d6477f6fe8d614ef3c87abb264ee39accebf43a1507b970d80946f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00012-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "05ad2d08ce71963121c9b03f1d9ec5d7641052f4b23c6c12b80d71065eb8e98e",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00013-of-00014.safetensors",
+        "bytes": 4875990584,
+        "hash": "b64f2289871261fdd1abbd3b78bcd66011b341de3dc8eeb2ed1a473ee7c8d95c",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model-00014-of-00014.safetensors",
+        "bytes": 3270697008,
+        "hash": "e45b6c9998c77ee5a6577f9f47bc76416c1d4d387169e50c4c9d3134ea51b13b",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/model.safetensors.index.json",
+        "bytes": 97831,
+        "hash": "b7f68f12031a25c81d72d46a284fe9e1daa448b8",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/preprocessor_config.json",
+        "bytes": 390,
+        "hash": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/tokenizer.json",
+        "bytes": 7032403,
+        "hash": "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/tokenizer_config.json",
+        "bytes": 11003,
+        "hash": "204d76f78dac6dedc820418c30bf01145de78a21",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/video_preprocessor_config.json",
+        "bytes": 385,
+        "hash": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "text_encoder/vocab.json",
+        "bytes": 2776833,
+        "hash": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "tokenizer/merges.txt",
+        "bytes": 1671839,
+        "hash": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "tokenizer/tokenizer.json",
+        "bytes": 7032403,
+        "hash": "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "tokenizer/tokenizer_config.json",
+        "bytes": 11003,
+        "hash": "204d76f78dac6dedc820418c30bf01145de78a21",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "tokenizer/vocab.json",
+        "bytes": 2776833,
+        "hash": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "transformer_realita/config.json",
+        "bytes": 546,
+        "hash": "c251a4133c81852a150c6668a570e142dc776b6e",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00001-of-00014.safetensors",
+        "bytes": 4825958704,
+        "hash": "1eb64c345d840e6dd7f55a01e6e6633148cfe22c7d46979536d061714ac4abdd",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00002-of-00014.safetensors",
+        "bytes": 4702158032,
+        "hash": "63a0af7c3e8495fb6d3be94753adf170d65ad2eb791b4372bb6e94c111c03917",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00003-of-00014.safetensors",
+        "bytes": 4933368192,
+        "hash": "04e246ec8dac98d5527e27a6dbe17c6a10012ec80809a2bebb4a64626005b7d2",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00004-of-00014.safetensors",
+        "bytes": 4567069608,
+        "hash": "2a6c4169811cbbe3a448ff057968800b08659ff509445b9500275ee7e370593a",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00005-of-00014.safetensors",
+        "bytes": 4702158080,
+        "hash": "376e0c2228c8c7c8bbe329669920762a5295703e2e549d6514d42d2bc46de87f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00006-of-00014.safetensors",
+        "bytes": 4933368232,
+        "hash": "dd13582283f68ecb831d27950817af0a8add6089364c9ca5ccd44be9d2e04159",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00007-of-00014.safetensors",
+        "bytes": 4567069608,
+        "hash": "bb0df4fe38698adce8c5628f0b56293a9694edd14071ca694025353ea3338170",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00008-of-00014.safetensors",
+        "bytes": 4702158080,
+        "hash": "bc219cebf60b00f832ed5e4932995afa27829517b0cc2615017312644654ca4e",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00009-of-00014.safetensors",
+        "bytes": 4933368232,
+        "hash": "783d9ff32a0eb9030b4a8439bdd007b8ad1cfbe834fc4d984ea24e7379d12b7f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00010-of-00014.safetensors",
+        "bytes": 4567069608,
+        "hash": "1f79155b27e2c8206a49bbf2c98a6f10b23d820f2cda8a8a39839a08f7be4ff7",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00011-of-00014.safetensors",
+        "bytes": 4702158080,
+        "hash": "5546083d0f70e34021d5cb3ff5784e09b1c2e751ec8b5ee61c3d29e6764c01a3",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00012-of-00014.safetensors",
+        "bytes": 4933368232,
+        "hash": "5d8684af8dd778c3242621265225e9563638211f4e4834d74fb05d1302db1014",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00013-of-00014.safetensors",
+        "bytes": 4567069608,
+        "hash": "240e051811cbe30ef6eb767dfdbb44a455bb913f4ed8cfbf6b6e753f7171498f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model-00014-of-00014.safetensors",
+        "bytes": 4644161920,
+        "hash": "df7699bc890668fbe6b44f6286671d1eda66da169c06bc93008486fa5b3c4ee7",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "transformer_realita/diffusion_pytorch_model.safetensors.index.json",
+        "bytes": 64488,
+        "hash": "99e5b16910f8ef9edd7008a98a548232f7f30355",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "vae/config.json",
+        "bytes": 2011,
+        "hash": "ed4874a5886972f4029fcd99cbbe72de0177b2c9",
+        "algorithm": "git-sha1"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model-00001-of-00003.safetensors",
+        "bytes": 5061033024,
+        "hash": "72f4c6be84ac0674f27398cde991dd9d719762f3952c4921aa66b2ce542f6374",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model-00002-of-00003.safetensors",
+        "bytes": 4955986528,
+        "hash": "2e05e8bc23fa4071043e17fd242be8acd0685e781a43987432b2eae925be4198",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model-00003-of-00003.safetensors",
+        "bytes": 398539336,
+        "hash": "c05d6ac4b1a33de372799d708531da6320f6a3ce6d1ce6d895e770988e004a39",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors.index.json",
+        "bytes": 74228,
+        "hash": "05dfb255c44daa4f1ac487f57f18210fa5c19439",
+        "algorithm": "git-sha1"
+      }
+    ]
+  },
+  "fp8": {
+    "repo": "lightx2v/SenseNova-Realita-V1.0-FP8",
+    "revision": "6c0af490d88369c89b195d3439b808a0121e83da",
+    "files": [
+      {
+        "path": "realita_dit_fp8.safetensors",
+        "bytes": 33994761328,
+        "hash": "9ed008b7952a90dac5931d039ae1d6ee2630a11a99b607c434a8ea8b09f71c97",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "realita_text_encoder_fp8.safetensors",
+        "bytes": 25950720672,
+        "hash": "636497982c3a443201b5f875daaf56ce666ae6e3157ddb839d035c78a732f92a",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "realita_video_vae_fp8.safetensors",
+        "bytes": 3150876176,
+        "hash": "9844b20181f2c7e2fee6cfb7ab49554e2f59f619d8ccb60e26c3d28d3b0c7cec",
+        "algorithm": "sha256"
+      }
+    ]
+  },
+  "gguf": {
+    "repo": "lightx2v/SenseNova-Realita-V1.0-GGUF",
+    "revision": "9009e3af7d3b2e1f58e794826b91164370d7c389",
+    "files": [
+      {
+        "path": "dit/SenseNova-Realita-V1.0-DiT-Q4_0.gguf",
+        "bytes": 19853305088,
+        "hash": "e7e61158af39056a0f67b83590c7ac3f0ec92cbcedff7a963b2fcfa7a56aa3d4",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "dit/SenseNova-Realita-V1.0-DiT-Q6_K.gguf",
+        "bytes": 31323538688,
+        "hash": "16403075cbb19466f6d431e14c5806cbb364ef2a1139d2dc8d78930d7daca06d",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "dit/SenseNova-Realita-V1.0-DiT-Q8_0.gguf",
+        "bytes": 35989906688,
+        "hash": "52f6a77bb892571320e35da46947271d7bed7b6bcf03a36999de6f5bd7174600",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/SenseNova-Realita-V1.0-TextEncoder-Q4_0.gguf",
+        "bytes": 15270332736,
+        "hash": "d3794103365d59504d83fee109a400ca11945a8a9591262101c46686c712044f",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/SenseNova-Realita-V1.0-TextEncoder-Q6_K.gguf",
+        "bytes": 21555644736,
+        "hash": "131358ea23b917e4c846ad8b5e14017742a5895ada61034c4d8562b240e09aab",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "text_encoder/SenseNova-Realita-V1.0-TextEncoder-Q8_0.gguf",
+        "bytes": 27460028736,
+        "hash": "b3d05189630e7ff7df63792246010426646bb6fc1d527e71d1a8b380e3e3af41",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "video_vae/SenseNova-Realita-V1.0-VideoVAE-Q4_0.gguf",
+        "bytes": 2089187168,
+        "hash": "94b06b6bd06d4acb49a5893e93f91e3de1feeb932c6dcdad0fc8de6a662629d9",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "video_vae/SenseNova-Realita-V1.0-VideoVAE-Q6_K.gguf",
+        "bytes": 2713663328,
+        "hash": "42870ebdb48e7ae1c9cd8a44b9602fd5d5accc6e2e040daf30cc9e2e50e45611",
+        "algorithm": "sha256"
+      },
+      {
+        "path": "video_vae/SenseNova-Realita-V1.0-VideoVAE-Q8_0.gguf",
+        "bytes": 3300292448,
+        "hash": "53f465aa4dd44c228ccc6abbc4fe45b795350c862573b35930a94baf22e79e9a",
+        "algorithm": "sha256"
+      }
+    ]
+  }
+}

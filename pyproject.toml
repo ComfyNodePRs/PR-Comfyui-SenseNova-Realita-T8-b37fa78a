@@ -1,0 +1,30 @@
+[project]
+name = "comfyui-sensenova-realita-t8"
+version = "1.0.0"
+description = "Native SenseNova Realita audio-video generation from images, dialogue or speech. Includes live motion editing, three workflows, GGUF and FP8 support."
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "T8star" }]
+dependencies = [
+    "accelerate>=1.9,<2",
+    "av>=16",
+    "diffusers==0.40.0",
+    "einops>=0.8",
+    "gguf>=0.17",
+    "huggingface-hub>=1.23,<2",
+    "numpy>=1.26",
+    "omegaconf>=2.3,<3",
+    "pillow>=10",
+    "pydantic>=2.11,<3",
+    "safetensors>=0.8.0",
+    "transformers>=5.14.1,<6",
+]
+
+[project.urls]
+Repository = "https://github.com/T8mars/Comfyui-SenseNova-Realita-T8"
+Documentation = "https://github.com/T8mars/Comfyui-SenseNova-Realita-T8#readme"
+"Bug Tracker" = "https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/issues"
+
+[tool.comfy]
+PublisherId = "t8star"
+DisplayName = "SenseNova Realita by T8star"

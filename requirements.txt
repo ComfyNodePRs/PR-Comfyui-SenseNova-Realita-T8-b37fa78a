@@ -1,0 +1,12 @@
+accelerate>=1.9,<2
+av>=16
+diffusers==0.40.0
+einops>=0.8
+gguf>=0.17
+huggingface-hub>=1.23,<2
+numpy>=1.26
+omegaconf>=2.3,<3
+pillow>=10
+pydantic>=2.11,<3
+safetensors>=0.8.0
+transformers>=5.14.1,<6

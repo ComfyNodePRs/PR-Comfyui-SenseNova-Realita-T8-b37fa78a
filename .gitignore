@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+*.safetensors
+*.gguf
+*.zip
+roadmap.md
+.env
+.build/
+.research/
+/dist/
+/models/
+/runs/
+/desktop/data/
+/desktop/models/
+/desktop/.studio-update/

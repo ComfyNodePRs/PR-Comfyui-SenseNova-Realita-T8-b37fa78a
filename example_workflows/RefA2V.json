@@ -1,0 +1,310 @@
+{
+  "id": "bc075898-f1cb-4dac-afd0-7e344851af14",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "RealitaModel",
+      "pos": [
+        30,
+        30
+      ],
+      "size": [
+        375,
+        185
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "模型",
+          "type": "REALITA_MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RealitaModel",
+        "cnr_id": "comfyui-sensenova-realita-t8",
+        "ver": "1.0.0"
+      },
+      "widgets_values": [
+        "自动发现",
+        "Auto",
+        "",
+        -1,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        30,
+        235
+      ],
+      "size": [
+        375,
+        310
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "Realita-02_refa2v-reference.jpg",
+        "image"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "RealitaMotionSegment",
+      "pos": [
+        445,
+        30
+      ],
+      "size": [
+        410,
+        220
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "REALITA_TIMELINE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "动作时间线",
+          "type": "REALITA_TIMELINE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RealitaMotionSegment",
+        "cnr_id": "comfyui-sensenova-realita-t8",
+        "ver": "1.0.0"
+      },
+      "widgets_values": [
+        "[Shot 1] Static Shot. A vertical close-up frames <Subject 1> in a red sleeveless top against a dark background. <Subject 1> slowly gestures to the side with her open left hand as if pointing out a place, with a serious, focused expression, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] Firmly that you will Of course you must make it up firmly</d>",
+        39
+      ]
+    },
+    {
+      "id": 4,
+      "type": "LoadAudio",
+      "pos": [
+        30,
+        590
+      ],
+      "size": [
+        375,
+        155
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "Realita-02_refa2v-audio.wav"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "RealitaDrivenVideo",
+      "pos": [
+        445,
+        310
+      ],
+      "size": [
+        425,
+        420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "REALITA_MODEL",
+          "link": 1
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "timeline",
+          "type": "REALITA_TIMELINE",
+          "link": 3
+        },
+        {
+          "name": "driving_audio",
+          "type": "AUDIO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "有声视频",
+          "type": "VIDEO",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "运行信息",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RealitaDrivenVideo",
+        "cnr_id": "comfyui-sensenova-realita-t8",
+        "ver": "1.0.0"
+      },
+      "widgets_values": [
+        "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical close-up with subject near center and camera near face height. A dark background and strong directional light illuminate one side of her face, shoulder and raised arm.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She faces near the camera with dark hair swept back and much of her face in shadow. A red sleeveless top and a fine gold necklace with a V-shaped pendant. Her left arm is raised overhead and her left hand rests on her hair; the other hand is outside the frame. No held prop is visible.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human reading in English with a mid-high-pitched voice.\n\nsummary:\n[reference generation + audio reuse] A vertical close-up frames <Subject 1> in a red sleeveless top against a dark background. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit and accessories remain consistent.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical close-up with subject near center and camera near face height. She faces near the camera with dark hair swept back and much of her face in shadow. A red sleeveless top and a fine gold necklace with a V-shaped pendant. Her left arm is raised overhead and her left hand rests on her hair; the other hand is outside the frame. A dark background and strong directional light illuminate one side of her face, shoulder and raised arm.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
+        192,
+        320,
+        42,
+        "fixed",
+        0,
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        930,
+        315
+      ],
+      "size": [
+        310,
+        120
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "Realita/RefA2V",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "REALITA_MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      2,
+      "REALITA_TIMELINE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      3,
+      "AUDIO"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        10,
+        10
+      ]
+    }
+  },
+  "version": 0.4
+}
